@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 190">
+ <defs>
+  <linearGradient id="ice" x2=".2" y2="1">
+   <stop stop-color="#f6f2ff"/><stop offset="1" stop-color="#9774f5"/>
+  </linearGradient>
+  <linearGradient id="rock" x2=".2" y2="1">
+   <stop stop-color="#5b43be"/><stop offset="1" stop-color="#251854"/>
+  </linearGradient>
+  <pattern id="pine" width="23" height="52" patternUnits="userSpaceOnUse">
+   <path fill="#1f174f" d="M10 0 4 18 7 17 1 31 5 30 0 42 19 42 14 29 18 31 13 16 16 18Z"/>
+  </pattern>
+ </defs>
+ <circle cx="391" cy="66" r="40" fill="#dfd2ff" opacity=".18"/>
+ <circle cx="391" cy="66" r="31" fill="#fff2cc"/>
+ <path fill="#ab92fa" d="M0 72 41 94 92 57 185 121 203 100 239 122 297 66 323 87 347 71 400 108 480 38 500 44V190H0Z"/>
+ <path fill="url(#ice)" d="M0 113 66 39 101 71 119 65 194 137 238 120 264 128 353 49 383 76 399 74 500 138V190H0Z"/>
+ <path fill="#7961db" d="M66 39 70 73 52 100 82 78 95 109 116 115 142 143 194 137 119 65 101 71Z M353 49 329 99 353 83 365 103 405 139 478 143 399 74 383 76Z"/>
+ <path fill="url(#rock)" d="M0 46 44 90 65 85 125 141 203 125 236 146 328 116 361 125 432 71 451 84 500 42V190H0Z"/>
+ <path fill="#392978" d="M0 84 88 135 175 159 238 150 295 169 440 107 500 80V190H0Z"/>
+ <path fill="#1f174f" d="M0 121 86 151 184 169 295 178 378 158 500 111V190H0Z"/>
+ <path fill="url(#pine)" d="M0 77 75 139 169 163 0 178ZM500 88 461 119 390 158 500 159Z"/>
+</svg>

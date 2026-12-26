@@ -1,8 +1,30 @@
 "use strict";
 const get = id => document.getElementById(id);
 const days = Array.from({length: 10}, () => ({
-  marks: Array(questionCount).fill(""), seconds: duration, deadline: null
+  notes: Array(questionCount).fill(""), marks: Array(questionCount).fill(""), seconds: duration, deadline: null
 }));
+const storageKey = "winter-arc-apti-2026-v1";
+function warn() {
+  get("storage").textContent = "Storage unavailable. Download your log before closing this page.";
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(saved) && saved.length === 10) {
+    saved.forEach((entry, i) => {
+      if (entry?.marks?.length === questionCount && Array.isArray(entry.notes) &&
+          Array.isArray(entry.marks) && Number.isFinite(entry.seconds)) days[i] = entry;
+    });
+  }
+} catch { warn(); }
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(days));
+    get("storage").textContent = "Saved in this browser";
+  } catch { warn(); }
+}
+
 let current;
 let selected = 0;
 
@@ -27,7 +49,7 @@ function showDay() {
 function updateTimer() {
   if (current.deadline) {
     current.seconds = remaining(current.deadline, Date.now());
-    if (!current.seconds) current.deadline = null;
+    if (!current.seconds) { current.deadline = null; persist(); }
   }
   get("clock").textContent = clock(current.seconds);
   get("start").disabled = !current.seconds;
@@ -42,11 +64,13 @@ get("start").onclick = () => {
   updateTimer();
   if (current.seconds) current.deadline = current.deadline ? null : Date.now() + current.seconds * 1000;
   updateTimer();
+  persist();
 };
 get("reset").onclick = () => {
   current.deadline = null;
   current.seconds = duration;
   updateTimer();
+  persist();
 };
 setInterval(() => { if (current.deadline) updateTimer(); }, 250);
 
@@ -66,6 +90,7 @@ function drawSheet() {
     button.setAttribute("aria-pressed", i === selected);
     button.setAttribute("aria-label", "Question " + (i + 1) + ", " + (mark || "unmarked"));
   });
+  drawLog();
   const s = score(marks);
   get("total").textContent = s.marked + " / 20 marked";
   get("active").textContent = "Question " + (selected + 1);
@@ -79,6 +104,7 @@ function drawSheet() {
 function markAnswer(value) {
   const { marks } = current;
   marks[selected] = value;
+  persist();
   if (value) {
     const next = marks.indexOf("", selected + 1);
     const firstBlank = marks.indexOf("");
@@ -92,7 +118,6 @@ for (const button of get("choices").children) {
 }
 get("clear").onclick = () => markAnswer("");
 get("day").onchange = showDay;
-showDay();
 
 function showAnswers(visible) {
   get("questions").classList.toggle("revealed", visible);
@@ -109,3 +134,42 @@ for (const [prompt, solution] of questions) {
   get("questions").append(item);
 }
 get("key").onclick = () => showAnswers(!get("questions").classList.contains("revealed"));
+
+// Keep a note when a mark is corrected so that a lesson is never silently lost.
+function needsNote(mark, index) {
+  return mark === "wrong" || mark === "skipped" || current.notes[index];
+}
+
+function drawLog() {
+  get("notes").replaceChildren();
+  get("hint").hidden = current.marks.some(needsNote);
+  current.marks.forEach((mark, i) => {
+    if (!needsNote(mark, i)) return;
+    const label = document.createElement("label");
+    label.textContent = "Q" + (i + 1) + " · " + (mark || "unmarked");
+    const input = document.createElement("input");
+    input.placeholder = "What went wrong? What will you do next time?";
+    input.value = current.notes[i];
+    input.oninput = () => {
+      current.notes[i] = input.value;
+      persist();
+    };
+    label.append(input);
+    get("notes").append(label);
+  });
+}
+
+get("save").onclick = () => {
+  const day = Number(get("day").value);
+  const lines = ["Day " + day + " — " + topicFor(day), get("counts").textContent, ""];
+  current.marks.forEach((mark, i) => {
+    lines.push("Q" + (i + 1) + " · " + (mark || "unmarked") + "  " + current.notes[i]);
+  });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/plain;charset=utf-8"}));
+  link.download = "Apti20-Day-" + day + ".txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+
+showDay();

@@ -22,6 +22,7 @@
     <div><h1>Apti <span>20</span></h1><p>Twenty questions. Twenty minutes. One notebook.</p></div>
     <label>Practice day <select id="day"></select></label>
   </section>
+  <p id="storage" role="status"></p>
   <div class="layout">
     <section class="timer">
       <div class="eyebrow" id="date"></div>
@@ -50,6 +51,9 @@
     <div class="row"><h2>Session results</h2><strong id="result" aria-live="polite"></strong></div>
     <progress max="20" value="0" aria-label="Correct answers"></progress>
     <p id="counts"></p>
+    <div class="row errors"><h2>Error log</h2><button id="save">Download log</button></div>
+    <p id="hint">Wrong and skipped questions will appear here.</p>
+    <div id="notes"></div>
   </section>
   <section class="panel" id="practice">
     <div class="row"><h2>Day 2 · Logical reasoning</h2><a href="#sheet">Mark answers ↑</a></div>

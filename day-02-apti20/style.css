@@ -72,3 +72,9 @@ li {padding:12px 0 12px 6px;border-bottom:1px solid #eeeaf7}
 li::marker {font-weight:bold;color:#5430ba}
 li p {display:none;color:#08634c}
 .revealed p {display:block}
+#storage {font-size:12px;text-align:right;margin-bottom:-12px}
+#storage:empty {display:none}
+.errors {padding-top:18px;border-top:1px solid #eeeaf7;margin-top:20px}
+#save {color:#5731b6;padding:8px 12px}
+#notes label {display:block;margin:14px 0 0}
+input {width:100%;border-radius:8px;border:1px solid #dedcea;padding:10px;font:inherit;font-weight:400;margin-top:6px}

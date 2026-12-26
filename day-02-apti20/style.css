@@ -63,3 +63,12 @@ progress::-moz-progress-bar {background:#6244d1}
   .panel {padding:16px}
   #counts {white-space:normal}
 }
+a {color:#5731b6;font-size:14px;font-weight:600;text-underline-offset:4px}
+#jump {color:white;position:relative;top:16px;text-shadow:0 1px 5px #372472}
+#practice {margin-top:20px}
+#key {margin:20px 0 0;color:#5731b6;background:#f4f0ff}
+#questions {padding-left:26px}
+li {padding:12px 0 12px 6px;border-bottom:1px solid #eeeaf7}
+li::marker {font-weight:bold;color:#5430ba}
+li p {display:none;color:#08634c}
+.revealed p {display:block}

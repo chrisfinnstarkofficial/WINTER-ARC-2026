@@ -14,6 +14,8 @@ get("day").value = dayInIndia(Date.now());
 function showDay() {
   const day = Number(get("day").value);
   current = days[day - 1];
+  get("practice").hidden = get("jump").hidden = day !== 2;
+  showAnswers(false);
   selected = Math.max(0, current.marks.indexOf(""));
   get("topic").textContent = topicFor(day);
   get("date").textContent = day <= 7 ? (24 + day) + " DEC 2026" : (day - 7) + " JAN 2027";
@@ -91,3 +93,19 @@ for (const button of get("choices").children) {
 get("clear").onclick = () => markAnswer("");
 get("day").onchange = showDay;
 showDay();
+
+function showAnswers(visible) {
+  get("questions").classList.toggle("revealed", visible);
+  get("key").textContent = visible ? "Hide answer key" : "Reveal answer key";
+  get("key").setAttribute("aria-pressed", visible);
+}
+
+for (const [prompt, solution] of questions) {
+  const item = document.createElement("li");
+  item.textContent = prompt;
+  const answer = document.createElement("p");
+  answer.textContent = solution;
+  item.append(answer);
+  get("questions").append(item);
+}
+get("key").onclick = () => showAnswers(!get("questions").classList.contains("revealed"));

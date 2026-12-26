@@ -6,6 +6,7 @@
   <title>Apti 20 • Winter Arc</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="practice.js"></script>
+  <script defer src="questions.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -31,8 +32,9 @@
         <button id="start">Start timer</button>
         <button id="reset">Reset timer</button>
       </div>
+      <a href="#practice" id="jump">View 20 questions ↓</a>
     </section>
-    <section class="panel">
+    <section class="panel" id="sheet">
       <div class="row"><h2>Answer sheet</h2><strong id="total"></strong></div>
       <p>Check your notebook. Pick a number, then mark it.</p>
       <div id="grid"></div>
@@ -48,6 +50,13 @@
     <div class="row"><h2>Session results</h2><strong id="result" aria-live="polite"></strong></div>
     <progress max="20" value="0" aria-label="Correct answers"></progress>
     <p id="counts"></p>
+  </section>
+  <section class="panel" id="practice">
+    <div class="row"><h2>Day 2 · Logical reasoning</h2><a href="#sheet">Mark answers ↑</a></div>
+    <p>Write your answers on paper. When you finish, reveal the key to check your work.</p>
+    <button id="key" aria-pressed="false">Reveal answer key</button>
+    <ol id="questions"></ol>
+    <a href="#sheet">Back to answer sheet ↑</a>
   </section>
 </main>
 </body>

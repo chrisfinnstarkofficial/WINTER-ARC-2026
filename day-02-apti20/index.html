@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apti 20 • Winter Arc</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="practice.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="12" fill="#5636c7"/>
+    <path fill="#fff" d="M4 29 17 8l5 8-3 5-2-4-7 12zm10 0 12-19 10 19h-6l-4-9-6 9z"/>
+  </svg>Winter Arc</div>
+  <span class="tag">25 DEC 2026 &nbsp; — &nbsp; 03 JAN 2027</span>
+</header>
+<main>
+  <section class="heading">
+    <div><h1>Apti <span>20</span></h1><p>Twenty questions. Twenty minutes. One notebook.</p></div>
+    <label>Practice day <select id="day"></select></label>
+  </section>
+  <div class="layout">
+    <section class="timer">
+      <div class="eyebrow" id="date"></div>
+      <h2 id="topic"></h2>
+      <div id="clock" role="timer">20:00</div>
+      <p id="status" role="status">Ready to begin</p>
+      <div class="buttons">
+        <button id="start">Start timer</button>
+        <button id="reset">Reset timer</button>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="row"><h2>Answer sheet</h2><strong id="total"></strong></div>
+      <p>Check your notebook. Pick a number, then mark it.</p>
+      <div id="grid"></div>
+      <div class="row"><strong id="active"></strong><button id="clear">Clear mark</button></div>
+      <div class="buttons" id="choices">
+        <button value="correct">✓ Correct</button>
+        <button value="wrong">× Wrong</button>
+        <button value="skipped">– Skipped</button>
+      </div>
+    </section>
+  </div>
+  <section class="panel summary">
+    <div class="row"><h2>Session results</h2><strong id="result" aria-live="polite"></strong></div>
+    <progress max="20" value="0" aria-label="Correct answers"></progress>
+    <p id="counts"></p>
+  </section>
+</main>
+</body>
+</html>

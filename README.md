@@ -13,3 +13,7 @@ See the [project guide](./day-02-apti20/README.md) for instructions, tests and c
 [**ByteCheck**](./day-07-bytecheck/) compares two local files and shows where their contents first differ. Download [index.html](./day-07-bytecheck/index.html) using **Download raw file**, open it in a browser and try **CAT vs CAR**.
 
 See the [Day 7 guide](./day-07-bytecheck/README.md) for the learning goal, examples, limits and AI credit.
+
+## Day 9 · The 2027 Drop
+
+[**2027**](./day-09/2027.md) reflects on my first eight days, what took longer than I expected and the four goals I chose for the year.
